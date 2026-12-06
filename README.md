@@ -10,8 +10,10 @@
 
 **AAAI 2027 (Main Technical Track)**
 
-**Hanyun Cui\*, Fansen Meng\*, Yuan Meng, Yufeng Yao, Kangye Ji, Zhi Wang†**  
-<sub>\* Equal contribution &nbsp;·&nbsp; † Corresponding author</sub>
+**Hanyun Cui<sup>1,\*</sup>, Fansen Meng<sup>2,\*</sup>, Yuan Meng<sup>1</sup>, Yufeng Yao<sup>2</sup>, Kangye Ji<sup>1</sup>, Zhi Wang<sup>1,†</sup>**
+
+<sup>1</sup>Tsinghua University &nbsp;·&nbsp; <sup>2</sup>South China University of Technology  
+<sub>\* Equal contribution &nbsp;·&nbsp; † Corresponding author &nbsp;·&nbsp; Contact: [cuihj26@mails.tsinghua.edu.cn](mailto:cuihj26@mails.tsinghua.edu.cn)</sub>
 
 [Code](https://github.com/ZzzzzzHhhhhhh/Rethinking-VLM-Calibration) | [Overview](#overview) | [Installation](#installation) | [Reproduction](#reproduction) | [Citation](#citation)
 
