@@ -1,0 +1,9 @@
+# LLaVA-NeXT-8B (used together with upstream TAMP / LLaVA-NeXT & lmms-eval)
+torch>=2.1.0
+transformers>=4.40.0
+accelerate
+sentencepiece
+Pillow
+pyarrow
+numpy
+tqdm

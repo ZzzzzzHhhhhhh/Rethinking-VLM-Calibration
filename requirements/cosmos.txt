@@ -1,0 +1,9 @@
+# Cosmos3-Edge Reasoner pruning & lmms-eval evaluation
+torch>=2.4.0
+transformers>=4.51.0
+accelerate
+safetensors
+Pillow
+pyarrow
+numpy
+tqdm

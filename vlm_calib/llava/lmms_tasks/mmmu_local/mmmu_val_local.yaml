@@ -1,0 +1,40 @@
+dataset_path: parquet
+dataset_kwargs:
+  data_files:
+    validation: data/MMMU_single_image/*/validation-*.parquet
+task: mmmu_val_local
+test_split: validation
+output_type: generate_until
+doc_to_visual: !function mmmu_local_utils.mmmu_doc_to_visual
+doc_to_text: !function mmmu_local_utils.mmmu_doc_to_text
+doc_to_target: answer
+process_results: !function mmmu_local_utils.mmmu_process_results
+generation_kwargs:
+  until:
+    - "ASSISTANT:"
+  max_new_tokens: 16
+  temperature: 0
+  top_p: 1.0
+  num_beams: 1
+  do_sample: false
+metric_list:
+  - metric: exact_match_score
+    aggregation: !function mmmu_local_utils.mmmu_aggregate_results
+    higher_is_better: true
+  - metric: submission
+    aggregation: !function mmmu_local_utils.mmmu_aggregate_predictions
+    higher_is_better: true
+lmms_eval_specific_kwargs:
+  default:
+    prompt_type: format
+    multiple_choice_prompt: "Answer with the option's letter from the given choices directly."
+    open_ended_prompt: "Answer the question using a single word or phrase."
+model_specific_generation_kwargs:
+  llava:
+    image_aspect_ratio: original
+metadata:
+  version: 0.0
+  split: validation
+  expected_subjects: 30
+  expected_examples: 900
+  scoring: lmms_eval_official_mmmu_parser_and_evaluator

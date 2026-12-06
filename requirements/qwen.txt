@@ -1,0 +1,12 @@
+# Qwen2-VL-7B & Qwen3-VL-8B
+torch>=2.3.0
+transformers==4.57.1
+accelerate==1.11.0
+qwen-vl-utils==0.0.14
+av==11.0.0
+safetensors
+Pillow
+pyarrow
+numpy
+matplotlib
+tqdm

@@ -1,0 +1,18 @@
+# BLIP-2 FlanT5-XL (used together with upstream ECoFLaP / LAVIS)
+torch>=2.0.0
+torchvision
+transformers>=4.25.0,<4.27
+timm==0.4.12
+fairscale==0.4.4
+omegaconf
+einops>=0.4.1
+numpy<2
+pandas
+Pillow
+pyarrow
+pycocoevalcap
+pycocotools
+matplotlib
+scikit-learn
+sentencepiece
+tqdm

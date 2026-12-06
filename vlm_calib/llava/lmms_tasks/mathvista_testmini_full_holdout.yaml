@@ -1,0 +1,36 @@
+dataset_path: parquet
+dataset_kwargs:
+  data_files:
+    testmini: data/partitions/evaluation/mathvista_parent.parquet
+task: mathvista_testmini_full_holdout
+test_split: testmini
+output_type: generate_until
+doc_to_visual: !function mathvista_local_utils.mathvista_doc_to_visual
+doc_to_text: !function mathvista_local_utils.mathvista_doc_to_text
+doc_to_target: answer
+process_results: !function mathvista_local_utils.mathvista_process_results
+generation_kwargs:
+  until:
+    - "ASSISTANT:"
+  max_new_tokens: 16
+  temperature: 0
+  top_p: 1.0
+  num_beams: 1
+  do_sample: false
+metric_list:
+  - metric: exact_match_score
+    aggregation: !function mathvista_local_utils.mathvista_aggregate_results
+    higher_is_better: true
+  - metric: submission
+    aggregation: !function mathvista_local_utils.mathvista_aggregate_submission
+    higher_is_better: true
+lmms_eval_specific_kwargs:
+  default:
+    prompt_style: format-prompt
+model_specific_generation_kwargs:
+  llava:
+    image_aspect_ratio: original
+metadata:
+  version: 0.0
+  subset: testmini_full_fixed_holdout
+  scoring: offline_typed_exact_match_v1

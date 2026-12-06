@@ -1,0 +1,37 @@
+dataset_path: parquet
+dataset_kwargs:
+  data_files:
+    dev: data/mmbench/en/dev-00000-of-00001.parquet
+task: mmbench_en_dev_local
+test_split: dev
+output_type: generate_until
+doc_to_visual: !function mmbench_local_utils.mmbench_doc_to_visual
+doc_to_text: !function mmbench_local_utils.mmbench_doc_to_text
+doc_to_target: answer
+process_results: !function mmbench_local_utils.mmbench_process_results
+generation_kwargs:
+  until:
+    - "ASSISTANT:"
+  max_new_tokens: 32
+  temperature: 0
+  top_p: 1.0
+  num_beams: 1
+  do_sample: false
+metric_list:
+  - metric: exact_match_score
+    aggregation: !function mmbench_local_utils.mmbench_aggregate_dev_results_exact
+    higher_is_better: true
+  - metric: submission
+    aggregation: !function mmbench_local_utils.mmbench_aggregate_dev_results_submission
+    higher_is_better: true
+lmms_eval_specific_kwargs:
+  default:
+    pre_prompt: ""
+    post_prompt: "\nAnswer with the option's letter from the given choices directly."
+model_specific_generation_kwargs:
+  llava:
+    image_aspect_ratio: original
+metadata:
+  version: 0.0
+  sys_prompt: "There are several options:"
+  gpt_eval_model_name: "gpt-4o-2024-11-20"

@@ -1,0 +1,69 @@
+{
+  "schema_version": 1,
+  "calibration_answer_protocol": "reference_answer_forward_v1",
+  "datasets": {
+    "mmbench": {
+      "joint": {
+        "calibration_json": [
+          "data/calibration/sharegpt4v/mmbench_calibration_sharegpt4v.json"
+        ],
+        "image_roots": [
+          "data"
+        ]
+      },
+      "separate": {
+        "ar_calibration_json": [
+          "data/calibration/text_only/mmbench.json"
+        ],
+        "verification_json": [
+          "data/calibration/sharegpt4v/mmbench_calibration_sharegpt4v.json"
+        ],
+        "image_roots": [
+          "data"
+        ]
+      }
+    },
+    "mmmu": {
+      "joint": {
+        "calibration_json": [
+          "data/calibration/sharegpt4v/mmmu_calibration_sharegpt4v.json"
+        ],
+        "image_roots": [
+          "data"
+        ]
+      },
+      "separate": {
+        "ar_calibration_json": [
+          "data/calibration/text_only/mmmu.json"
+        ],
+        "verification_json": [
+          "data/calibration/sharegpt4v/mmmu_calibration_sharegpt4v.json"
+        ],
+        "image_roots": [
+          "data"
+        ]
+      }
+    },
+    "okvqa": {
+      "joint": {
+        "calibration_json": [
+          "data/calibration/sharegpt4v/okvqa_calibration_sharegpt4v.json"
+        ],
+        "image_roots": [
+          "data"
+        ]
+      },
+      "separate": {
+        "ar_calibration_json": [
+          "data/calibration/text_only/okvqa.json"
+        ],
+        "verification_json": [
+          "data/calibration/sharegpt4v/okvqa_calibration_sharegpt4v.json"
+        ],
+        "image_roots": [
+          "data"
+        ]
+      }
+    }
+  }
+}
